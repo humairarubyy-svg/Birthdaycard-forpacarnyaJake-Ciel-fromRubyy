@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ciel! 🎀</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Tailwind Theme Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pastelPink: '#FCE4EC',
+                        softPink: '#F8BBD0',
+                        choco: '#5C4033',
+                        chocoLight: '#8D6E63',
+                        cream: '#FFFDF9',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: 0, transform: 'translateY(18px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Pastel pink background with subtle chocolate brown polka dots */
+        body {
+            background-color: #FCE4EC;
+            background-image:
+                radial-gradient(#5C4033 1.4px, transparent 1.4px),
+                radial-gradient(#5C4033 1.4px, #FCE4EC 1.4px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #5C4033;
+        }
+        /* Subtle opacity overlay so polka dots stay soft and aesthetic */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(252, 228, 236, 0.72);
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* Full-screen confetti canvas overlay */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center px-4 py-8 sm:py-12 antialiased selection:bg-softPink selection:text-choco">
+
+    <!-- Soft Polka Dot Overlay -->
+    <div class="bg-overlay"></div>
+
+    <!-- Confetti Animation Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main Scrapbook / Coquette Birthday Card -->
+    <main class="relative z-10 w-full max-w-md bg-cream/95 backdrop-blur-sm border-2 border-dashed border-chocoLight/50 rounded-3xl p-6 sm:p-8 shadow-[0_14px_40px_rgba(92,64,51,0.14)] animate-fade-in-up">
+
+        <!-- Decorative Spider Lily SVG (Top Left Corner) -->
+        <svg class="absolute -top-6 -left-6 w-20 h-20 sm:w-24 sm:h-24 text-pink-500/80 pointer-events-none select-none drop-shadow-sm" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Delicate curled spider lily petals -->
+            <path d="M60 60 C48 40, 32 32, 16 38 C28 45, 42 52, 60 60Z" fill="#F48FB1" fill-opacity="0.75"/>
+            <path d="M60 60 C42 28, 46 14, 60 8 C56 26, 56 44, 60 60Z" fill="#E91E63" fill-opacity="0.55"/>
+            <path d="M60 60 C72 34, 88 26, 102 32 C86 42, 72 52, 60 60Z" fill="#F8BBD0" fill-opacity="0.85"/>
+            <path d="M60 60 C34 62, 18 76, 16 92 C32 80, 48 70, 60 60Z" fill="#F48FB1" fill-opacity="0.65"/>
+            <path d="M60 60 C78 68, 94 82, 96 98 C82 82, 70 70, 60 60Z" fill="#E91E63" fill-opacity="0.45"/>
+            <path d="M60 60 C56 80, 52 98, 60 112 C64 94, 64 76, 60 60Z" fill="#F8BBD0" fill-opacity="0.85"/>
+            <!-- Long arching stamens -->
+            <path d="M60 60 Q36 22 14 14" stroke="#5C4033" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="2.2" fill="#D81B60"/>
+            <path d="M60 60 Q70 18 94 12" stroke="#5C4033" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="94" cy="12" r="2.2" fill="#D81B60"/>
+            <path d="M60 60 Q22 54 6 66" stroke="#5C4033" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="6" cy="66" r="2.2" fill="#D81B60"/>
+            <path d="M60 60 Q92 50 112 56" stroke="#5C4033" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="112" cy="56" r="2.2" fill="#D81B60"/>
+            <path d="M60 60 Q38 88 26 108" stroke="#5C4033" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="26" cy="108" r="2.2" fill="#D81B60"/>
+            <circle cx="60" cy="60" r="3.5" fill="#5C4033"/>
+        </svg>
+
+        <!-- Decorative Spider Lily SVG (Bottom Right Corner) -->
+        <svg class="absolute -bottom-6 -right-6 w-20 h-20 sm:w-24 sm:h-24 rotate-180 pointer-events-none select-none drop-shadow-sm" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M60 60 C48 40, 32 32, 16 38 C28 45, 42 52, 60 60Z" fill="#F48FB1" fill-opacity="0.75"/>
+            <path d="M60 60 C42 28, 46 14, 60 8 C56 26, 56 44, 60 60Z" fill="#E91E63" fill-opacity="0.55"/>
+            <path d="M60 60 C72 34, 88 26, 102 32 C86 42, 72 52, 60 60Z" fill="#F8BBD0" fill-opacity="0.85"/>
+            <path d="M60 60 C34 62, 18 76, 16 92 C32 80, 48 70, 60 60Z" fill="#F48FB1" fill-opacity="0.65"/>
+            <path d="M60 60 C78 68, 94 82, 96 98 C82 82, 70 70, 60 60Z" fill="#E91E63" fill-opacity="0.45"/>
+            <path d="M60 60 C56 80, 52 98, 60 112 C64 94, 64 76, 60 60Z" fill="#F8BBD0" fill-opacity="0.85"/>
+            <path d="M60 60 Q36 22 14 14" stroke="#5C4033" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="2.2" fill="#D81B60"/>
+            <path d="M60 60 Q70 18 94 12" stroke="#5C4033" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="94" cy="12" r="2.2" fill="#D81B60"/>
+            <path d="M60 60 Q22 54 6 66" stroke="#5C4033" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="6" cy="66" r="2.2" fill="#D81B60"/>
+            <path d="M60 60 Q92 50 112 56" stroke="#5C4033" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="112" cy="56" r="2.2" fill="#D81B60"/>
+            <path d="M60 60 Q38 88 26 108" stroke="#5C4033" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="26" cy="108" r="2.2" fill="#D81B60"/>
+            <circle cx="60" cy="60" r="3.5" fill="#5C4033"/>
+        </svg>
+
+        <!-- Top Date Badge -->
+        <div class="flex items-center justify-center mb-4">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-pastelPink text-choco border border-chocoLight/30 shadow-sm">
+                <span>🎀</span> Dec 31 &bull; Happy Birthday &amp; NYE <span>✨</span>
+            </span>
+        </div>
+
+        <!-- Title Header -->
+        <div class="text-center mb-5">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-choco">
+                Happy Birthday, Ciel!
+            </h1>
+            <p class="mt-1.5 text-sm font-medium text-chocoLight">
+                Special card from your bestie, Rubyy 💕
+            </p>
+        </div>
+
+        <!-- Polaroid-Style Photo Slot for Jake from ENHYPEN -->
+        <!--
+            ====================================================================
+            HOW TO ADD YOUR JAKE ENHYPEN PHOTO:
+            Replace the `src` URL inside the <img> tag below with:
+            1) A direct image URL from the web, OR
+            2) A local file saved in the same folder as this HTML file (e.g., src="jake.jpg")
+            ====================================================================
+        -->
+        <div class="mx-auto mb-6 w-56 sm:w-60 bg-white p-3 pb-4 rounded-2xl border border-softPink shadow-md rotate-[-1.5deg] hover:rotate-0 transition-transform duration-300 animate-float">
+            <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-pastelPink/60 border border-chocoLight/20 flex items-center justify-center">
+                <img
+                    src="https://placehold.co/400x500/FCE4EC/5C4033?text=Jake+ENHYPEN+%F0%9F%90%B6%0A(Swap+with+jake.jpg)"
+                    alt="Jake from ENHYPEN"
+                    onerror="this.onerror=null; this.src='https://placehold.co/400x500/FCE4EC/5C4033?text=Jake+ENHYPEN+Photo';"
+                    class="w-full h-full object-cover"
+                />
+            </div>
+            <p class="mt-2.5 text-center text-xs font-semibold text-choco tracking-wide">
+                Jake from ENHYPEN 🐶✨
+            </p>
+        </div>
+
+        <!-- Exact Birthday Message Box -->
+        <div class="bg-pastelPink/45 border border-softPink rounded-2xl p-5 mb-6 text-choco text-sm sm:text-[15px] leading-relaxed shadow-inner">
+            <p class="whitespace-pre-line font-medium">
+"Happy birthday, my dear! Ciel, my best friend, and girlfriend, Jake from ENHYPEN!—you’ve been by my side since the 5th and 6th grade. I hope you’re blessed with even more abundance, a truly happy life, and a smooth, exciting journey ahead. I hope you stay healthy, and may our bond only grow stronger. You’ve become such an amazing girl—so accomplished and so smart! I’m so proud of you! Thank you for being there for me all this time! Happy birthday, Ciel, and Happy New Year, too! From your bestie, the prettiest one :D, Rubyy ☆*: .｡. o(≧▽≦)o .｡.:*☆ 💕🎀🦭🦭"
+            </p>
+        </div>
+
+        <!-- Interactive Confetti Button -->
+        <button id="confetti-btn" class="w-full py-3.5 px-6 rounded-2xl font-bold text-cream bg-choco hover:bg-chocoLight active:scale-[0.98] transition-all duration-200 shadow-lg shadow-choco/20 flex items-center justify-center gap-2 text-base cursor-pointer">
+            <span>🎉</span> Pop Confetti &amp; Celebrate! <span>🎀</span>
+        </button>
+
+        <!-- Footer -->
+        <footer class="mt-6 pt-4 border-t border-chocoLight/20 text-center text-xs text-chocoLight font-medium">
+            <span>Made with love for Ciel &bull; December 31 🦭</span>
+        </footer>
+    </main>
+
+    <!-- Interactive Confetti JavaScript -->
+    <script>
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationFrameId = null;
+
+        // Coquette theme confetti palette: pastel pink, hot pink accent, chocolate brown, cream white, warm gold
+        const colors = ['#F8BBD0', '#F48FB1', '#5C4033', '#8D6E63', '#FFFDF9', '#F59E0B', '#FDE68A'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class ConfettiParticle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 8 + 5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 11 + 4;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed - 5;
+                this.gravity = 0.24;
+                this.drag = 0.96;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 12;
+                this.opacity = 1;
+                this.fadeSpeed = Math.random() * 0.008 + 0.004;
+                this.shape = Math.random() > 0.45 ? 'rect' : 'circle';
+            }
+
+            update() {
+                this.vx *= this.drag;
+                this.vy *= this.drag;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.rotation += this.rotationSpeed;
+                this.opacity -= this.fadeSpeed;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.opacity);
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+
+                if (this.shape === 'rect') {
+                    ctx.fillRect(-this.size / 2, -this.size / 4, this.size, this.size / 2);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size / 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function triggerConfettiBurst(originX = window.innerWidth / 2, originY = window.innerHeight * 0.4, count = 75) {
+            for (let i = 0; i < count; i++) {
+                particles.push(new ConfettiParticle(originX, originY));
+            }
+            if (!animationFrameId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animationFrameId = requestAnimationFrame(animateConfetti);
+            } else {
+                animationFrameId = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // Event Listeners
+        window.addEventListener('resize', resizeCanvas);
+
+        document.getElementById('confetti-btn').addEventListener('click', (e) => {
+            const rect = e.target.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top;
+            triggerConfettiBurst(originX, originY, 90);
+        });
+
+        // Launch confetti burst automatically on page load
+        window.onload = function () {
+            resizeCanvas();
+            setTimeout(() => {
+                triggerConfettiBurst(window.innerWidth * 0.3, window.innerHeight * 0.35, 45);
+                triggerConfettiBurst(window.innerWidth * 0.7, window.innerHeight * 0.35, 45);
+            }, 350);
+        };
+    </script>
+</body>
+</html>
